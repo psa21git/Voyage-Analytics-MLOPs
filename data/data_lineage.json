@@ -1,0 +1,28 @@
+{
+    "timestamp": "2026-06-27T22:30:09.686710",
+    "raw_datasets": {
+        "users.csv": "ca6004b80a4a18d98c4e32333ed03a0d",
+        "hotels.csv": "987e3bc7582279db62d730f8a0821ee9",
+        "flights.csv": "df18a038826769e5ce870aa7934facfc"
+    },
+    "model_runs": {
+        "flight_price_pipeline": {
+            "run_id": "e9475de8cb9a4d348915c91ca61e6eb0",
+            "version": 3,
+            "stage": "Staging",
+            "RMSE": 12.240741050894075
+        },
+        "hotel_recommender": {
+            "run_id": "8a22a33b364f4908a7ccc0ce45c41dce",
+            "version": 2,
+            "stage": "Staging",
+            "Precision_At_3": 0.1916030534351145
+        },
+        "user_churn_pipeline": {
+            "run_id": "1fc4348d90d344e3b53a4bcb7baa95b4",
+            "version": 2,
+            "stage": "Staging",
+            "AUC": 0.826168487363858
+        }
+    }
+}

@@ -1,0 +1,15 @@
+artifact_path: file:D:/LABMENTIX - Internship/FINAL PROJECT/Voyage Analytics MLOPs/mlruns/2/models/m-d1e2383205ac44e6b4ddac93ce7dc4d1/artifacts
+flavors:
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: pickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.14.0
+model_id: m-d1e2383205ac44e6b4ddac93ce7dc4d1
+model_size_bytes: 13849348
+model_uuid: m-d1e2383205ac44e6b4ddac93ce7dc4d1
+prompts: null
+run_id: edf5df2e119a414bb9e2bd5c63634fa5
+utc_time_created: '2026-07-03 14:46:26.835490'

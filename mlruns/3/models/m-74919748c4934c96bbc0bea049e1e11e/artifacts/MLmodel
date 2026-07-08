@@ -1,0 +1,23 @@
+artifact_path: file:D:/LABMENTIX - Internship/FINAL PROJECT/Voyage Analytics MLOPs/mlruns/3/models/m-74919748c4934c96bbc0bea049e1e11e/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.14.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: pickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.14.0
+model_id: m-74919748c4934c96bbc0bea049e1e11e
+model_size_bytes: 260651
+model_uuid: m-74919748c4934c96bbc0bea049e1e11e
+prompts: null
+run_id: 1b6639a9b956438ca1c80117af7d1c7b
+utc_time_created: '2026-07-03 15:04:28.283015'

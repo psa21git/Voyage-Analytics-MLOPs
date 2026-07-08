@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage Analytics MLOps Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="ti ti-plane-takeoff"></i>
+                <span>Voyage MLOps</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="predictions-section">
+                    <i class="ti ti-chart-bar"></i> Model Predictions
+                </button>
+                <button class="nav-btn" data-target="feature-store-section">
+                    <i class="ti ti-database"></i> Feature Store
+                </button>
+            </nav>
+            
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <span>Server Healthy</span>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Voyage Analytics Travel Dashboard</h1>
+                <p class="subtitle">Production MLOps Serving Layer</p>
+            </header>
+
+            <!-- SECTION 1: PREDICTIONS -->
+            <section id="predictions-section" class="tab-content active">
+                <div class="cards-grid">
+                    <!-- Flight Price Predictor -->
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <i class="ti ti-currency-dollar"></i>
+                            <h2>Flight Price Predictor</h2>
+                        </div>
+                        <p class="card-desc">Predict flight price using route distance, travel class, and lead time.</p>
+                        
+                        <form id="flight-price-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="flight-origin">Origin</label>
+                                <select id="flight-origin" required>
+                                    <option value="Recife (PE)">Recife (PE)</option>
+                                    <option value="Florianopolis (SC)">Florianopolis (SC)</option>
+                                    <option value="Brasilia (DF)">Brasilia (DF)</option>
+                                    <option value="Salvador (BH)">Salvador (BH)</option>
+                                    <option value="Rio de Janeiro (RJ)">Rio de Janeiro (RJ)</option>
+                                    <option value="Natal (RN)">Natal (RN)</option>
+                                    <option value="Sao Paulo (SP)">Sao Paulo (SP)</option>
+                                    <option value="Campo Grande (MS)">Campo Grande (MS)</option>
+                                    <option value="Aracaju (SE)">Aracaju (SE)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="flight-destination">Destination</label>
+                                <select id="flight-destination" required>
+                                    <option value="Florianopolis (SC)">Florianopolis (SC)</option>
+                                    <option value="Recife (PE)">Recife (PE)</option>
+                                    <option value="Brasilia (DF)">Brasilia (DF)</option>
+                                    <option value="Salvador (BH)">Salvador (BH)</option>
+                                    <option value="Rio de Janeiro (RJ)">Rio de Janeiro (RJ)</option>
+                                    <option value="Natal (RN)">Natal (RN)</option>
+                                    <option value="Sao Paulo (SP)">Sao Paulo (SP)</option>
+                                    <option value="Campo Grande (MS)">Campo Grande (MS)</option>
+                                    <option value="Aracaju (SE)">Aracaju (SE)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="flight-class">Travel Class</label>
+                                <select id="flight-class" required>
+                                    <option value="economic">Economic Class</option>
+                                    <option value="premium">Premium Class</option>
+                                    <option value="firstClass">First Class</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="flight-agency">Agency</label>
+                                <select id="flight-agency" required>
+                                    <option value="CloudFy">CloudFy</option>
+                                    <option value="Rainbow">Rainbow</option>
+                                    <option value="FlyingDrops">FlyingDrops</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="flight-distance">Distance (km)</label>
+                                <input type="number" id="flight-distance" value="676.5" min="1" step="0.1" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="flight-lead-time">Lead Time (days)</label>
+                                <input type="number" id="flight-lead-time" value="15" min="1" max="45" required>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn col-span-2">
+                                <span>Calculate Flight Price</span> <i class="ti ti-arrow-narrow-right"></i>
+                            </button>
+                        </form>
+                        
+                        <div id="flight-price-result" class="result-box hidden">
+                            <span class="result-label">Predicted Fare</span>
+                            <span class="result-value">$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Hotel Recommender -->
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <i class="ti ti-building-skyscraper"></i>
+                            <h2>Hotel Recommender</h2>
+                        </div>
+                        <p class="card-desc">Generate top hotel recommendations based on user travel histories.</p>
+                        
+                        <form id="hotel-rec-form">
+                            <div class="form-group">
+                                <label for="rec-user-id">User ID</label>
+                                <input type="number" id="rec-user-id" value="0" min="0" max="1339" required>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <span>Get Recommendations</span> <i class="ti ti-arrow-narrow-right"></i>
+                            </button>
+                        </form>
+                        
+                        <div id="hotel-rec-result" class="result-box hidden">
+                            <span class="result-label">Recommended Stays</span>
+                            <ul class="rec-list"></ul>
+                            <div class="cache-badge hidden"><i class="ti ti-bolt"></i> Cached</div>
+                        </div>
+                    </div>
+
+                    <!-- Churn Intent Analyzer -->
+                    <div class="glass-card col-span-2-lg">
+                        <div class="card-header">
+                            <i class="ti ti-user-x"></i>
+                            <h2>Churn Intent Analyzer</h2>
+                        </div>
+                        <p class="card-desc">Assess the likelihood of a user churning from booking a hotel on their next trip.</p>
+                        
+                        <form id="churn-score-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="churn-user-id">User ID</label>
+                                <input type="number" id="churn-user-id" value="0" min="0" max="1339" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="churn-flight-price">Current Flight Price ($)</label>
+                                <input type="number" id="churn-flight-price" value="150" min="0" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="churn-hotel-spend">Current Hotel Spend ($)</label>
+                                <input type="number" id="churn-hotel-spend" value="600" min="0" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="churn-hotel-days">Current Stay Duration (days)</label>
+                                <input type="number" id="churn-hotel-days" value="4" min="0" required>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn col-span-2">
+                                <span>Evaluate Churn Risk</span> <i class="ti ti-arrow-narrow-right"></i>
+                            </button>
+                        </form>
+                        
+                        <div id="churn-score-result" class="result-box hidden">
+                            <div class="churn-visual">
+                                <div class="gauge-container">
+                                    <div class="gauge-bar"></div>
+                                    <span class="gauge-label">0%</span>
+                                </div>
+                                <div class="churn-verdict">
+                                    <span class="verdict-title">Risk Level</span>
+                                    <span class="verdict-value">Low Risk</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: FEATURE STORE -->
+            <section id="feature-store-section" class="tab-content">
+                <div class="glass-card full-width">
+                    <div class="card-header">
+                        <i class="ti ti-database"></i>
+                        <h2>Online Feature Store Browser</h2>
+                    </div>
+                    <p class="card-desc">Lookup real-time traveler states from our Parquet Feature Store.</p>
+                    
+                    <div class="search-area">
+                        <div class="form-group">
+                            <label for="fs-user-id">Traveler User ID</label>
+                            <div class="search-input-group">
+                                <input type="number" id="fs-user-id" value="0" min="0" max="1339">
+                                <button id="fs-search-btn" class="search-btn"><i class="ti ti-search"></i> Query Store</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="fs-result" class="fs-profile-view hidden">
+                        <div class="profile-grid">
+                            <div class="profile-item">
+                                <span class="profile-label">Name</span>
+                                <span class="profile-value" id="prof-name">N/A</span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Age / Gender</span>
+                                <span class="profile-value" id="prof-age-gender">N/A</span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Company</span>
+                                <span class="profile-value" id="prof-company">N/A</span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Historical Average Spend</span>
+                                <span class="profile-value highlight" id="prof-avg-spend">N/A</span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Total Bookings</span>
+                                <span class="profile-value" id="prof-total-trips">N/A</span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Bookings (Last 12 Months)</span>
+                                <span class="profile-value" id="prof-last-12m">N/A</span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Preferred Destination</span>
+                                <span class="profile-value highlight" id="prof-pref-dest">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
